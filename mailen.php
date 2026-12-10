@@ -8,6 +8,10 @@
 // Optioneel (alleen als de mailserver dat vraagt):
 //   define('VR_SMTP_PORT', 587);        // standaard 25, net als voorheen
 //   define('VR_SMTP_SECURE', 'tls');    // 'tls' (STARTTLS), 'ssl' (poort 465) of '' (geen)
+//   define('VR_SMTP_CERT_NIET_CONTROLEREN', true);  // noodoplossing als het certificaat van de
+//                                                   // mailserver verlopen is of niet bij de naam past
+//
+// Werkt het mailen niet? Open dan admin/testmail.php: die laat precies zien waar het misgaat.
 
 require_once __DIR__.'/phpmailer/src/Exception.php';
 require_once __DIR__.'/phpmailer/src/PHPMailer.php';
@@ -23,14 +27,29 @@ function vr_html($waarde)
 	return htmlspecialchars(trim((string)$waarde), ENT_QUOTES, 'UTF-8');
 }
 
+// De laatste foutmelding, zodat een pagina die kan tonen
+$vr_laatste_mailfout = '';
+
+function vr_mailfout($melding)
+{
+	global $vr_laatste_mailfout;
+	$vr_laatste_mailfout = $melding;
+	error_log('Villa Roccaccia mail: '.$melding);
+}
+
 // Verstuurt een HTML-mail. Geeft true terug als het gelukt is.
 // Fouten worden in de PHP error log geschreven, zodat een mislukte mail
 // nooit meer de hele pagina laat crashen en altijd terug te vinden is.
-function vr_verstuur_mail($ontvangers, $onderwerp, $html, $tekst, $antwoordadres = '', $antwoordnaam = '')
+// Met $verloop (een functie) krijg je het gesprek met de mailserver te zien;
+// wat wij zelf sturen wordt weggelaten, omdat daar het wachtwoord in zit.
+function vr_verstuur_mail($ontvangers, $onderwerp, $html, $tekst, $antwoordadres = '', $antwoordnaam = '', $verloop = null)
 {
+	global $vr_laatste_mailfout;
+	$vr_laatste_mailfout = '';
+
 	if(!defined('VR_SMTP_HOST') || !defined('VR_SMTP_USER') || !defined('VR_SMTP_PASS'))
 	{
-		error_log('Villa Roccaccia mail: VR_SMTP_HOST/VR_SMTP_USER/VR_SMTP_PASS ontbreken in wp-config.php');
+		vr_mailfout('VR_SMTP_HOST/VR_SMTP_USER/VR_SMTP_PASS ontbreken in wp-config.php');
 		return false;
 	}
 
@@ -49,6 +68,21 @@ function vr_verstuur_mail($ontvangers, $onderwerp, $html, $tekst, $antwoordadres
 		{
 			$mail->SMTPSecure = VR_SMTP_SECURE;
 			$mail->SMTPAutoTLS = (VR_SMTP_SECURE !== '');
+		}
+		if(defined('VR_SMTP_CERT_NIET_CONTROLEREN') && VR_SMTP_CERT_NIET_CONTROLEREN)
+		{
+			$mail->SMTPOptions = array('ssl' => array('verify_peer' => false, 'verify_peer_name' => false, 'allow_self_signed' => true));
+		}
+		if(is_callable($verloop))
+		{
+			$mail->SMTPDebug = PHPMailer\PHPMailer\SMTP::DEBUG_CONNECTION;
+			$mail->Debugoutput = function($regel, $niveau) use ($verloop)
+			{
+				if(strpos($regel, 'CLIENT -> SERVER') === false)
+				{
+					call_user_func($verloop, trim($regel));
+				}
+			};
 		}
 
 		// Altijd versturen vanaf ons eigen adres, anders wordt de mail door
@@ -75,12 +109,12 @@ function vr_verstuur_mail($ontvangers, $onderwerp, $html, $tekst, $antwoordadres
 			}
 			catch(PHPMailer\PHPMailer\Exception $e)
 			{
-				error_log('Villa Roccaccia mail: ongeldig adres overgeslagen: '.$ontvanger);
+				vr_mailfout('ongeldig adres overgeslagen: '.$ontvanger);
 			}
 		}
 		if($aantal == 0)
 		{
-			error_log('Villa Roccaccia mail: geen geldige ontvangers voor "'.$onderwerp.'"');
+			vr_mailfout('geen geldige ontvangers voor "'.$onderwerp.'"');
 			return false;
 		}
 
@@ -93,7 +127,7 @@ function vr_verstuur_mail($ontvangers, $onderwerp, $html, $tekst, $antwoordadres
 	}
 	catch(Exception $e)
 	{
-		error_log('Villa Roccaccia mail: versturen van "'.$onderwerp.'" mislukt: '.$e->getMessage());
+		vr_mailfout('versturen van "'.$onderwerp.'" mislukt: '.$e->getMessage());
 		return false;
 	}
 }
