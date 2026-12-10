@@ -17,7 +17,10 @@ require_once __DIR__.'/phpmailer/src/Exception.php';
 require_once __DIR__.'/phpmailer/src/PHPMailer.php';
 require_once __DIR__.'/phpmailer/src/SMTP.php';
 
-define('VR_AFZENDER', 'info@villaroccaccia.com');
+// De mailserver laat een account alleen mailen vanaf zijn eigen adres. Daarom is
+// de afzender het account waarmee we inloggen (VR_SMTP_USER); antwoorden van
+// gasten gaan wel naar info@.
+define('VR_ANTWOORDADRES', 'info@villaroccaccia.com');
 define('VR_AFZENDERNAAM', 'Villa Roccaccia');
 
 // Maakt invoer veilig om in een HTML-mail of -pagina te tonen
@@ -87,15 +90,15 @@ function vr_verstuur_mail($ontvangers, $onderwerp, $html, $tekst, $antwoordadres
 
 		// Altijd versturen vanaf ons eigen adres, anders wordt de mail door
 		// Gmail/Hotmail/etc. als vervalst gezien en geweigerd (SPF/DMARC)
-		$mail->setFrom(VR_AFZENDER, VR_AFZENDERNAAM);
-		$mail->Sender = VR_AFZENDER;
+		$mail->setFrom(VR_SMTP_USER, VR_AFZENDERNAAM);
+		$mail->Sender = VR_SMTP_USER;
 		if($antwoordadres <> '' && PHPMailer\PHPMailer\PHPMailer::validateAddress($antwoordadres))
 		{
 			$mail->addReplyTo($antwoordadres, $antwoordnaam);
 		}
 		else
 		{
-			$mail->addReplyTo(VR_AFZENDER, VR_AFZENDERNAAM);
+			$mail->addReplyTo(VR_ANTWOORDADRES, VR_AFZENDERNAAM);
 		}
 
 		// Een ongeldig adres van de klant mag de kopie aan ons niet tegenhouden

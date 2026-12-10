@@ -47,7 +47,7 @@ if($_SESSION['lang'] == 'en')
   $nietbinnen4weken_2 = 'to our bank within two days, with the following details'; 
   $ondervermelding = 'Please mention your name and the apartment you have selected';
   $bedankt = 'Thank you very much for visiting Villa Roccaccia';
-  $spambox = 'Attention!! If you have not receive an email from us, please check your SPAM filter. You need to receive a conformation from your booking as well as from your payment. Users with a Hotmail, Live Mail or Outlook can mark over our website as save by clicking on the logwheel on top of the page. Then select OPTIONS, EMAIL , JUNKMAIL and add info@villaroccaccia.com as safe sender to you email.';
+  $spambox = 'Attention!! If you have not receive an email from us, please check your SPAM filter. You need to receive a conformation from your booking as well as from your payment. Users with a Hotmail, Live Mail or Outlook can mark over our website as save by clicking on the logwheel on top of the page. Then select OPTIONS, EMAIL , JUNKMAIL and add mailactie@villaroccaccia.com as safe sender to you email.';
   $vragen = 'If there are any questions, send an e-mail to info@villaroccaccia.com  We are happy to help you.';
   $boekingbevestigen = 'Check you booking';
   $boekingbij = 'Booking at';
@@ -121,7 +121,7 @@ elseif($_SESSION['lang'] == 'de')
   $ondervermelding = 'Geben Sie Ihren Namen und den Namen des Hauses ein, das Sie reserviert haben.';
   $bedankt = 'Vielen Dank für die Buchung und den Besuch an der Villa Roccaccia.';
   $spambox = 'Bitte beachten Sie: Wenn diese E-Mail in Ihre Spam-Box gekommen ist, können zukünftige E-Mails auch Probleme verursachen. Bitte fügen Sie unsere Adresse als sicher hinzu, um Probleme zu vermeiden. 
-Nutzer von Hotmail, Live Mail oder Outlook Live können unsere Adresse als sicher markieren, indem sie oben auf die Ausrüstung klicken, auf Optionen klicken und unter \'E-Mail\' zu \'Junk-Mail\' und info@villaroccaccia.com auf \'Safe\' hinzufügen Kanal.';
+Nutzer von Hotmail, Live Mail oder Outlook Live können unsere Adresse als sicher markieren, indem sie oben auf die Ausrüstung klicken, auf Optionen klicken und unter \'E-Mail\' zu \'Junk-Mail\' und mailactie@villaroccaccia.com auf \'Safe\' hinzufügen Kanal.';
   $vragen = 'Wenn Sie Fragen haben, schreiben Sie uns bitte eine E-Mail an info@villaroccaccia.com. Wir helfen Ihnen gerne weiter.';
   $boekingbevestigen = 'Buchung bestätigen';
   $boekingbij = 'Reservierung bei';
@@ -194,7 +194,7 @@ elseif($_SESSION['lang'] == 'it')
   $nietbinnen4weken_2 = 'alla nostro banca entro due giorni, con gli estremi seguenti';
   $ondervermelding = 'Le chiediamo di indicare il Suo nome e l\'appartamento scelto';
   $bedankt = 'Grazie di aver visitato Villa Roccaccia';
-  $spambox = 'Attenzione!! Nel caso in cui non avesse ricevuto nessuna mail da noi, Le chiediamo di controllare la SPAM. Le arriverà una conferma della prenotazione e del pagamento. Utenti di Hotmail, Live Mail o di Outlook possono indicare il nostro sito come sicuro tramite il logwheel in alto. Poi bisogna selezionare OPZIONI, EMAIL , JUNKMAIL e aggiungere  info@villaroccaccia.com  come mittente sicuro di email';
+  $spambox = 'Attenzione!! Nel caso in cui non avesse ricevuto nessuna mail da noi, Le chiediamo di controllare la SPAM. Le arriverà una conferma della prenotazione e del pagamento. Utenti di Hotmail, Live Mail o di Outlook possono indicare il nostro sito come sicuro tramite il logwheel in alto. Poi bisogna selezionare OPZIONI, EMAIL , JUNKMAIL e aggiungere  mailactie@villaroccaccia.com  come mittente sicuro di email';
   $vragen = 'Restiamo a disposizione per qualsiasi chiarimento  info@villaroccaccia.com   Ci può inviare in qualsiasi momento una mail.';
   $boekingbevestigen = 'Controllare la prenotazione';
   $boekingbij = 'Prenotazione a';
@@ -268,7 +268,7 @@ else
   $ondervermelding = 'Onder vermelding van uw naam en de naam van het door u gereserveerde appartement.';
   $bedankt = 'Bedankt voor uw bezoek aan Villa Roccaccia.';
   $spambox = 'Let op: mocht u geen mail van ons ontvangen hebben controleert u dan svp uw spambox! U hoort een bevestiging te ontvangen van zowel uw boeking als van wanneer uw aanbetaling ontvangen en verwerkt is.
-	Gebruikers van Hotmail, Live Mail of Outlook Live kunnen ons adres markeren als veilig door op het Tandwieltje bovenaan de pagina te klikken, klik vervolgens op Opties en onder \'Email\' op \'Ongewenste mail\' en voeg info@villaroccaccia.com toe bij \'Veilige afzenders\'.';
+	Gebruikers van Hotmail, Live Mail of Outlook Live kunnen ons adres markeren als veilig door op het Tandwieltje bovenaan de pagina te klikken, klik vervolgens op Opties en onder \'Email\' op \'Ongewenste mail\' en voeg mailactie@villaroccaccia.com toe bij \'Veilige afzenders\'.';
   $vragen = 'In het geval u vragen heeft, kunt u mailen naar info@villaroccaccia.com. We helpen u graag.';
   $boekingbevestigen = 'Boeking bevestigen';
   $boekingbij = 'Boeking bij';
