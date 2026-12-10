@@ -8,7 +8,8 @@
 <body>
 
 <a href="boekingen.php">Boekingen</a><br />
-<a href="periodes.php">Periodes</a>
+<a href="periodes.php">Periodes</a><br />
+<a href="testmail.php">Testmail versturen</a>
  
 </body>
 </html>
